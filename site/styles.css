@@ -1,0 +1,146 @@
+/* Thème « plugin studio » de la famille (source : src/styles.css de Holy Pitch!). */
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  --bg: #131820;
+  --surface: #19212c;
+  --surface-2: #1f2937;
+  --well: #0b0f15;
+  --ink: #dfe7f0;
+  --muted: #8494a8;
+  --line: #263140;
+  --accent: #ffb03b;
+  --voice: #46d2ff;
+  --radius: 10px;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+header p {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cards {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 100px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:hover,
+.card:active {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--well);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.card-logo svg {
+  width: 32px;
+  height: 32px;
+}
+.card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-head b {
+  font-size: 18px;
+}
+.card-head small {
+  font: 500 12px/1 "JetBrains Mono", monospace;
+  color: var(--muted);
+}
+.card-desc {
+  text-wrap: pretty;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (min-width: 720px) {
+  .app {
+    padding-top: 48px;
+  }
+  .brand {
+    font-size: 32px;
+    line-height: 44px;
+  }
+  header p {
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card {
+    padding: 16px;
+  }
+}
